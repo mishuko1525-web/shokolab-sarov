@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ШокоЛаб Саров — Мастерская авторского шоколада и гастро-впечатлений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FBF7F2;
+      --bg-sand: #F3EAE0;
+      --choco-dark: #23140E;
+      --choco-mid: #3E2419;
+      --choco-milk: #6B422E;
+      --caramel: #C88A4B;
+      --caramel-light: #E2AE72;
+      --berry: #9E334B;
+      --text-main: #2A1A13;
+      --text-muted: #6C584F;
+      --white: #FFFFFF;
+      --shadow: 0 18px 40px rgba(35, 20, 14, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.15;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(62, 36, 25, 0.08);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--choco-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--choco-mid), var(--caramel));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--choco-mid);
+    }
+
+    .nav-links a:hover {
+      color: var(--caramel);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--choco-dark), var(--choco-mid));
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(35, 20, 14, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(35, 20, 14, 0.28);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--caramel), #B57335);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(200, 138, 75, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--choco-mid);
+      color: var(--choco-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--choco-dark);
+      color: var(--white);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 88px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--bg-sand);
+      color: var(--choco-mid);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(200, 138, 75, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.5vw, 4rem);
+      color: var(--choco-dark);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--caramel);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(62, 36, 25, 0.12);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--choco-dark);
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, var(--choco-dark) 0%, var(--choco-mid) 65%, #583322 100%);
+      border-radius: 28px;
+      padding: 36px;
+      color: var(--white);
+      box-shadow: 0 28px 60px rgba(35, 20, 14, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 174, 114, 0.28), transparent 70%);
+    }
+
+    .hero-visual-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(226, 174, 114, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      display: none;
+    }
+
+    .choco-art-svg {
+      width: 140px;
+      height: 140px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      color: var(--caramel-light);
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      color: var(--caramel-light);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 3.5vw, 3rem);
+      color: var(--choco-dark);
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Formats Grid */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .format-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(62, 36, 25, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+
+    .format-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .format-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--berry);
+      margin-bottom: 10px;
+    }
+
+    .format-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+      color: var(--choco-dark);
+    }
+
+    .format-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .format-meta {
+      list-style: none;
+      margin-bottom: 22px;
+      font-size: 0.85rem;
+      color: var(--choco-mid);
+    }
+
+    .format-meta li {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--bg-sand);
+    }
+
+    .format-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .format-price strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--choco-dark);
+    }
+
+    /* Interactive Constructor */
+    .constructor-section {
+      background: var(--bg-sand);
+      border-radius: 36px;
+      margin: 0 16px;
+    }
+
+    .constructor-box {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--caramel);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pill-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid #E2D5C8;
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--choco-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--choco-dark);
+      color: var(--white);
+      border-color: var(--choco-dark);
+    }
+
+    .summary-panel {
+      background: var(--choco-dark);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .summary-panel h3 {
+      font-size: 1.75rem;
+      color: var(--caramel-light);
+      margin-bottom: 14px;
+    }
+
+    .summary-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 24px;
+    }
+
+    .summary-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .total-price-box {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 16px;
+    }
+
+    .total-price-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      color: var(--white);
+    }
+
+    /* Gallery Grid (Auto-loads images/1.jpg ... images/6.jpg if added by user) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      background: var(--bg-sand);
+      border: 1px solid rgba(62, 36, 25, 0.08);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .gallery-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 16px;
+      background: linear-gradient(to top, rgba(35, 20, 14, 0.88), transparent);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    /* Safety & Standards */
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .standard-card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .standard-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--caramel);
+      margin-bottom: 8px;
+    }
+
+    .standard-card h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--choco-dark);
+    }
+
+    .standard-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Booking Form */
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--white);
+      border-radius: 28px;
+      padding: 44px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--choco-mid);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #E2D5C8;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg-cream);
+      color: var(--choco-dark);
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--caramel);
+      background: var(--white);
+    }
+
+    .toast {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    footer {
+      background: var(--choco-dark);
+      color: rgba(255, 255, 255, 0.75);
+      padding: 48px 0 32px;
+      margin-top: 60px;
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .constructor-box, .booking-wrap {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .standards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .gallery-grid, .standards-grid, .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">
+        <span class="logo-badge">Ш</span>
+        <span>ШокоЛаб Саров</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#formats">Форматы</a>
+        <a href="#constructor">Конструктор</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#safety">Качество и ЛМК</a>
+        <a href="#booking">Запись</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary">Забронировать</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-tag">ЗАТО г. Саров • Выездной формат и кофейни-партнёры</div>
+          <h1>Искусство и физика <span>настоящего шоколада</span> своими руками</h1>
+          <p>
+            Первая в Сарове мобильная шоколадная лаборатория. За 90 минут каждый участник осваивает темперирование бельгийского кувертюра Callebaut, создаёт 2–3 дизайнерские плитки с ягодами и орехами и уносит их в подарочной упаковке.
+          </p>
+          <div class="hero-actions">
+            <a href="#constructor" class="btn btn-primary">Собрать свой мастер-класс</a>
+            <a href="#formats" class="btn btn-outline">Смотреть программы</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>90–120 мин</strong>
+              <span>погружения в ремесло шоколатье</span>
+            </div>
+            <div class="stat-item">
+              <strong>Callebaut</strong>
+              <span>оригинальный бельгийский шоколад</span>
+            </div>
+            <div class="stat-item">
+              <strong>10–15 чел.</strong>
+              <span>камерные группы и праздники</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-visual-box" id="heroPhotoBox">
+            <img src="images/hero.jpg" alt="Авторский шоколад ШокоЛаб Саров" onload="this.style.display='block'; document.getElementById('heroPlaceholder').style.display='none';" onerror="this.style.display='none';">
+            <div id="heroPlaceholder">
+              <svg class="choco-art-svg" viewBox="0 0 120 120" fill="none">
+                <rect x="22" y="14" width="76" height="92" rx="14" fill="#4A2B1D" stroke="#E2AE72" stroke-width="2.5"/>
+                <rect x="32" y="24" width="24" height="20" rx="4" fill="#6B422E"/>
+                <rect x="64" y="24" width="24" height="20" rx="4" fill="#6B422E"/>
+                <rect x="32" y="50" width="24" height="20" rx="4" fill="#6B422E"/>
+                <rect x="64" y="50" width="24" height="20" rx="4" fill="#6B422E"/>
+                <circle cx="44" cy="34" r="4" fill="#C83E5B"/>
+                <circle cx="76" cy="60" r="4.5" fill="#8FB359"/>
+                <path d="M30 85 Q60 76 90 88" stroke="#E2AE72" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div style="font-size: 0.85rem; color: #E2AE72; font-weight: 600;">Авторские плитки ручной работы</div>
+              <div style="font-size: 0.75rem; color: rgba(255,255,255,0.65); margin-top: 4px;">Положите фото в папку images/hero.jpg</div>
+            </div>
+          </div>
+          <h3>Свидание, День рождения или корпоратив</h3>
+          <p>Привозим профессиональные мелтеры, инфракрасные пирометры, формы и 15+ видов топпингов в любую точку Сарова.</p>
+          <div class="badge-row">
+            <span class="mini-badge">Сублимированная малина</span>
+            <span class="mini-badge">Фисташка</span>
+            <span class="mini-badge">Мраморный флюид-арт</span>
+            <span class="mini-badge">Подарочная коробка</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formats -->
+    <section id="formats">
+      <div class="container">
+        <div class="section-head">
+          <h2>Форматы мероприятий</h2>
+          <p>Отдельные сценарии для школьников, молодёжи и взрослой аудитории, а также подарочные наборы для домашнего творчества.</p>
+        </div>
+
+        <div class="formats-grid">
+          <div class="format-card">
+            <div>
+              <span class="format-tag">Школьники 7–16 лет</span>
+              <h3>«Шоколадная лаборатория»</h3>
+              <p>Интерактивный День рождения или встреча класса «под ключ» с научпоп-блоком о физике какао-масла и ярким декором.</p>
+              <ul class="format-meta">
+                <li>Группа: до 10 человек (+1 500 ₽ за гостя)</li>
+                <li>Длительность: 90–120 минут</li>
+                <li>Результат: 2 плитки и именная упаковка</li>
+              </ul>
+            </div>
+            <div>
+              <div class="format-price">
+                <strong>18 000 ₽</strong>
+                <span>за группу</span>
+              </div>
+              <button class="btn btn-primary" style="width: 100%;" onclick="selectPreset('Шоколадная лаборатория (группа до 10 чел.)', 18000)">Выбрать пакет</button>
+            </div>
+          </div>
+
+          <div class="format-card">
+            <div>
+              <span class="format-tag">Молодёжь 23–30 лет</span>
+              <h3>Арт-вечер «Choco & Art»</h3>
+              <p>Эстетичная встреча в кофейне или арт-лофте Сарова: мраморные разводы, модные вкусы и атмосферные фото.</p>
+              <ul class="format-meta">
+                <li>Группа: 10–15 человек (пятница 18:30)</li>
+                <li>Длительность: 90 минут</li>
+                <li>Вкусы: фисташка-малина, манго-кокос</li>
+              </ul>
+            </div>
+            <div>
+              <div class="format-price">
+                <strong>2 000 ₽</strong>
+                <span>за 1 билет</span>
+              </div>
+              <button class="btn btn-primary" style="width: 100%;" onclick="selectPreset('Арт-вечер Choco & Art (1 билет)', 2000)">Записаться на вечер</button>
+            </div>
+          </div>
+
+          <div class="format-card">
+            <div>
+              <span class="format-tag">Взрослые 30–50 лет</span>
+              <h3>Гастро-салон «Вкус какао»</h3>
+              <p>Камерный интеллектуально-гастрономический вечер: слепая дегустация 4 сортов какао и создание гурмэ-медиантов.</p>
+              <ul class="format-meta">
+                <li>Группа: 10–15 человек / корпоративы</li>
+                <li>Длительность: 120 минут</li>
+                <li>Топпинги: морская соль, розовый перец, инжир</li>
+              </ul>
+            </div>
+            <div>
+              <div class="format-price">
+                <strong>2 800 ₽</strong>
+                <span>за 1 персону</span>
+              </div>
+              <button class="btn btn-primary" style="width: 100%;" onclick="selectPreset('Гастро-салон Вкус какао (1 персона)', 2800)">Выбрать салон</button>
+            </div>
+          </div>
+
+          <div class="format-card">
+            <div>
+              <span class="format-tag">Подарок домой</span>
+              <h3>DIY-бокс «Сам себе шоколатье»</h3>
+              <p>Набор для самостоятельного творчества: 250 г каллет Callebaut, силиконовая форма, 3 топпинга и видеоинструкция.</p>
+              <ul class="format-meta">
+                <li>Доставка по г. Саров в день заказа</li>
+                <li>Понятная видеоинструкция по QR-коду</li>
+                <li>Идеально к 8 Марта, 23 Февраля и Новому году</li>
+              </ul>
+            </div>
+            <div>
+              <div class="format-price">
+                <strong>1 600 ₽</strong>
+                <span>за 1 набор</span>
+              </div>
+              <button class="btn btn-outline" style="width: 100%;" onclick="selectPreset('Подарочный DIY-бокс (1 набор)', 1600)">Заказать бокс</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Constructor -->
+    <section id="constructor" class="constructor-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Конструктор мастер-класса и начинок</h2>
+          <p>Соберите идеальное сочетание шоколада и топпингов заранее — мы подготовим персональный набор ингредиентов к вашему визиту.</p>
+        </div>
+
+        <div class="constructor-box">
+          <div>
+            <span class="step-label">1. Выберите формат события</span>
+            <div class="choice-pills" id="formatPills">
+              <button type="button" class="pill-btn active" data-name="Арт-вечер «Choco & Art»" data-price="2000">Арт-вечер (2 000 ₽)</button>
+              <button type="button" class="pill-btn" data-name="Детский праздник (до 10 чел.)" data-price="18000">Детский праздник (18 000 ₽)</button>
+              <button type="button" class="pill-btn" data-name="Гастро-салон «Вкус какао»" data-price="2800">Гастро-салон (2 800 ₽)</button>
+              <button type="button" class="pill-btn" data-name="Подарочный DIY-бокс" data-price="1600">DIY-бокс (1 600 ₽)</button>
+            </div>
+
+            <span class="step-label">2. Основа бельгийского шоколада (Callebaut)</span>
+            <div class="choice-pills" id="basePills">
+              <button type="button" class="pill-btn active" data-val="Белый бархатный (28%)">Белый (28%)</button>
+              <button type="button" class="pill-btn" data-val="Молочный карамельный (33,6%)">Молочный (33,6%)</button>
+              <button type="button" class="pill-btn" data-val="Тёмный кувертюр (54,5%)">Тёмный (54,5%)</button>
+              <button type="button" class="pill-btn" data-val="Мраморный микс (2 цвета)">Мраморный микс</button>
+            </div>
+
+            <span class="step-label">3. Выберите до 3 любимых топпингов</span>
+            <div class="choice-pills" id="toppingPills">
+              <button type="button" class="pill-btn active" data-val="Сублимированная малина">Сублимированная малина</button>
+              <button type="button" class="pill-btn active" data-val="Обжаренная фисташка">Фисташка</button>
+              <button type="button" class="pill-btn" data-val="Сублимированное манго">Манго</button>
+              <button type="button" class="pill-btn" data-val="Кедровый орех и клюква">Кедровый орех</button>
+              <button type="button" class="pill-btn" data-val="Морская соль и розовый перец">Соль и розовый перец</button>
+              <button type="button" class="pill-btn" data-val="Кокосовые чипсы">Кокосовые чипсы</button>
+            </div>
+          </div>
+
+          <div class="summary-panel">
+            <div>
+              <h3>Ваш выбор</h3>
+              <ul class="summary-list">
+                <li><strong>Формат:</strong> <span id="sumFormat">Арт-вечер «Choco & Art»</span></li>
+                <li><strong>Основа:</strong> <span id="sumBase">Белый бархатный (28%)</span></li>
+                <li><strong>Топпинги:</strong> <span id="sumToppings">Сублимированная малина, Обжаренная фисташка</span></li>
+                <li><strong>Бонус:</strong> Индивидуальная подарочная коробка с окном и лентой</li>
+              </ul>
+            </div>
+            <div>
+              <div class="total-price-box">
+                Предварительная стоимость
+                <strong id="sumPrice">2 000 ₽</strong>
+              </div>
+              <a href="#booking" class="btn btn-gold" style="width: 100%;" onclick="transferToForm()">Перейти к бронированию</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Галерея работ и атмосфера</h2>
+          <p>Примеры авторских плиток ручной работы, натуральных ингредиентов и подарочной упаковки.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="images/1.jpg" alt="Плитка с малиной и фисташкой" onerror="this.style.display='none'">
+            <span style="font-size: 2rem; margin-bottom: 8px;">🍫</span>
+            <strong>Белый шоколад и сублимированная малина</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Фото: images/1.jpg</span>
+            <div class="gallery-caption">Авторская плитка «Ягодный бархат»</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/2.jpg" alt="Флюид-арт разводы" onerror="this.style.display='none'">
+            <span style="font-size: 2rem; margin-bottom: 8px;">🎨</span>
+            <strong>Техника мраморного флюид-арта</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Фото: images/2.jpg</span>
+            <div class="gallery-caption">Цветовые узоры натуральными красителями</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/3.jpg" alt="Медианты с орехами" onerror="this.style.display='none'">
+            <span style="font-size: 2rem; margin-bottom: 8px;">🌰</span>
+            <strong>Гурмэ-медианты с фисташкой и инжиром</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Фото: images/3.jpg</span>
+            <div class="gallery-caption">Дегустационный набор «Вкус какао»</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/4.jpg" alt="Темперирование с пирометром" onerror="this.style.display='none'">
+            <span style="font-size: 2rem; margin-bottom: 8px;">🌡️</span>
+            <strong>Контроль температуры кристаллизации</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Фото: images/4.jpg</span>
+            <div class="gallery-caption">Секрет глянцевого блеска и хруста</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/5.jpg" alt="Подарочная упаковка" onerror="this.style.display='none'">
+            <span style="font-size: 2rem; margin-bottom: 8px;">🎁</span>
+            <strong>Фирменная крафтовая упаковка с окном</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Фото: images/5.jpg</span>
+            <div class="gallery-caption">Готовый подарок ручной работы</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/6.jpg" alt="Мастер-класс в Сарове" onerror="this.style.display='none'">
+            <span style="font-size: 2rem; margin-bottom: 8px;">✨</span>
+            <strong>Атмосфера мастер-класса в Сарове</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Фото: images/6.jpg</span>
+            <div class="gallery-caption">Работа в команде из двух мастеров</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety -->
+    <section id="safety" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Безопасность и стандарты качества</h2>
+          <p>Мы работаем официально в статусе плательщика НПД и строго соблюдаем санитарно-гигиенический регламент.</p>
+        </div>
+
+        <div class="standards-grid">
+          <div class="standard-card">
+            <div class="standard-num">01</div>
+            <h4>Медкнижки (ЛМК)</h4>
+            <p>Оба мастера имеют действующие личные медицинские книжки и пройденный санминимум по Приказу № 29н.</p>
+          </div>
+          <div class="standard-card">
+            <div class="standard-num">02</div>
+            <h4>Декларации ЕАС</h4>
+            <p>Используем только сертифицированный бельгийский кувертюр Callebaut и натуральные топпинги от официальных дистрибьюторов.</p>
+          </div>
+          <div class="standard-card">
+            <div class="standard-num">03</div>
+            <h4>Проверенные залы</h4>
+            <p>Открытые мастер-классы проходят в кофейнях Сарова, имеющих все разрешения СЭС и оборудованные санитарные зоны.</p>
+          </div>
+          <div class="standard-card">
+            <div class="standard-num">04</div>
+            <h4>Контроль аллергий</h4>
+            <p>Перед мероприятием проводим анкетирование на пищевые аллергии и выдаём одноразовые нитриловые перчатки и фартуки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking">
+      <div class="container">
+        <div class="booking-wrap">
+          <div>
+            <div class="pill-tag">Расписание: Пт 18:30 и Сб–Вс днём</div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Забронируйте дату в Сарове</h2>
+            <p style="color: var(--text-muted); margin-bottom: 24px;">
+              Оставьте заявку — мы свяжемся в течение 15 минут, согласуем удобную кофейню или выездную площадку и зафиксируем ваш набор начинок.
+            </p>
+            <ul class="format-meta" style="font-size: 0.92rem;">
+              <li><strong>Скидка 10 %</strong> при раннем бронировании за 14 дней</li>
+              <li><strong>Спецтариф для классов:</strong> от 20 человек — 1 400 ₽/участник</li>
+              <li><strong>Официальный чек:</strong> формирование через «Мой налог» (НПД)</li>
+              <li><strong>Локация:</strong> г. Саров, Нижегородская область</li>
+            </ul>
+          </div>
+
+          <form id="bookingForm" onsubmit="handleBooking(event)">
+            <div class="form-group">
+              <label for="clientName">Ваше имя</label>
+              <input type="text" id="clientName" placeholder="Например, Анна" required />
+            </div>
+            <div class="form-group">
+              <label for="clientContact">Телефон или ссылка на ВК / Telegram</label>
+              <input type="text" id="clientContact" placeholder="+7 (900) 000-00-00 или @username" required />
+            </div>
+            <div class="form-group">
+              <label for="clientFormat">Выбранный формат и состав</label>
+              <input type="text" id="clientFormat" value="Арт-вечер «Choco & Art» | Белый (28%) | Малина, Фисташка" required />
+            </div>
+            <div class="form-group">
+              <label for="clientAllergy">Пожелания по дате и отметка об аллергиях (орехи, ягоды, лактоза)</label>
+              <textarea id="clientAllergy" rows="3" placeholder="Аллергий нет, интересует ближайшая пятница или суббота..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+            <div class="toast" id="bookingToast">
+              Заявка принята! Мастер «ШокоЛаб Саров» свяжется с вами в ближайшее время для подтверждения времени и площадки.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-flex">
+        <div>
+          <strong style="color: #fff; font-size: 1.1rem;">ШокоЛаб Саров</strong>
+          <p style="margin-top: 6px;">Выездная мастерская интерактивных гастрономических впечатлений и авторского шоколада.</p>
+        </div>
+        <div>
+          <p><strong>Режим работы:</strong> Пт 18:30–20:30, Сб–Вс 12:00–17:00</p>
+          <p><strong>Город:</strong> ЗАТО г. Саров, Нижегородская область</p>
+        </div>
+      </div>
+      <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.65;">
+        © 2026 «ШокоЛаб Саров». Самозанятый (плательщик НПД, ФЗ № 422-ФЗ). Все права защищены.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    let selectedFormat = "Арт-вечер «Choco & Art»";
+    let selectedPrice = 2000;
+    let selectedBase = "Белый бархатный (28%)";
+    let selectedToppings = ["Сублимированная малина", "Обжаренная фисташка"];
+
+    function updateSummary() {
+      document.getElementById('sumFormat').textContent = selectedFormat;
+      document.getElementById('sumBase').textContent = selectedBase;
+      document.getElementById('sumToppings').textContent = selectedToppings.length ? selectedToppings.join(', ') : 'Без топпингов';
+      document.getElementById('sumPrice').textContent = selectedPrice.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    document.querySelectorAll('#formatPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#formatPills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedFormat = btn.dataset.name;
+        selectedPrice = Number(btn.dataset.price);
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll('#basePills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#basePills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedBase = btn.dataset.val;
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll('#toppingPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.val;
+        if (btn.classList.contains('active')) {
+          btn.classList.remove('active');
+          selectedToppings = selectedToppings.filter(t => t !== val);
+        } else {
+          if (selectedToppings.length >= 3) {
+            const first = selectedToppings.shift();
+            document.querySelectorAll('#toppingPills .pill-btn').forEach(b => {
+              if (b.dataset.val === first) b.classList.remove('active');
+            });
+          }
+          btn.classList.add('active');
+          selectedToppings.push(val);
+        }
+        updateSummary();
+      });
+    });
+
+    function transferToForm() {
+      document.getElementById('clientFormat').value =
+        `${selectedFormat} (${selectedPrice.toLocaleString('ru-RU')} ₽) | ${selectedBase} | ${selectedToppings.join(', ')}`;
+    }
+
+    function selectPreset(name, price) {
+      document.getElementById('clientFormat').value = `${name} — ${price.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleBooking(e) {
+      e.preventDefault();
+      document.getElementById('bookingToast').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
